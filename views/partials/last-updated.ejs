@@ -1,0 +1,51 @@
+<span class="small" id="last-updated" aria-live="polite"
+  style="display:block;max-width:100%;overflow-wrap:anywhere;line-height:1.5;color:var(--md-on-surface);opacity:.85;font-weight:500;">Last updated: loading...</span>
+<script>
+  (async function () {
+    const label = document.getElementById('last-updated');
+    const relativeFormatter = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+
+    function formatRelativeTime(timestamp) {
+      const elapsedSeconds = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
+      const units = [
+        { seconds: 31536000, unit: 'year' },
+        { seconds: 2592000, unit: 'month' },
+        { seconds: 86400, unit: 'day' },
+        { seconds: 3600, unit: 'hour' },
+        { seconds: 60, unit: 'minute' },
+        { seconds: 1, unit: 'second' }
+      ];
+      const { seconds, unit } = units.find(unit => elapsedSeconds >= unit.seconds) || units[units.length - 1];
+      return relativeFormatter.format(-Math.floor(elapsedSeconds / seconds), unit);
+    }
+
+    try {
+      const response = await fetch('https://api.github.com/repos/BlazeInferno64/QR-Codify', {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (!response.ok) {
+        throw new Error(`GitHub API returned ${response.status}`);
+      }
+
+      const repository = await response.json();
+      const timestamp = new Date(repository.pushed_at);
+      if (Number.isNaN(timestamp.getTime())) {
+        throw new Error('GitHub API returned an invalid pushed_at timestamp');
+      }
+
+      const day = timestamp.getDate();
+      const month = new Intl.DateTimeFormat('en', { month: 'long' }).format(timestamp);
+      const year = timestamp.getFullYear();
+      const time = new Intl.DateTimeFormat('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+      }).format(timestamp);
+
+      label.textContent = `Last updated: ${day} ${month}, ${year} at ${time} (${formatRelativeTime(timestamp.getTime())})`;
+    } catch (error) {
+      console.error('Unable to fetch the last-updated timestamp from GitHub:', error);
+      label.textContent = 'Last updated: unavailable';
+    }
+  })();
+</script>

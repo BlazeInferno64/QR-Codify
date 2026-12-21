@@ -83,7 +83,10 @@
       padding-top: 64px;
     }
 
-    button {
+    button,
+    button *,
+    .md-btn,
+    .md-btn * {
       -webkit-user-select: none;
       user-select: none;
     }
@@ -1557,6 +1560,18 @@
       background: rgba(22, 33, 95, .28);
     }
 
+    .md-btn--success .md-ripple {
+      background: rgba(15, 58, 30, .28);
+    }
+
+    .md-btn--warning .md-ripple {
+      background: rgba(64, 45, 5, .28);
+    }
+
+    .btn-close .md-ripple {
+      background: rgba(168, 162, 179, .35);
+    }
+
     .md-btn--tonal:hover {
       background: var(--md-primary-container);
     }
@@ -1763,6 +1778,8 @@
     .btn-close {
       border-radius: 50%;
       padding: 12px;
+      position: relative;
+      overflow: hidden;
       transition: background-color 200ms var(--md-ease-standard);
     }
 
@@ -2599,6 +2616,9 @@
         <span style="color:var(--md-on-surface-variant);">Made by BlazeInferno64</span>
       </div>
     </div>
+    <div class="container mt-2 text-center text-md-end">
+      <%- include('partials/last-updated') %>
+    </div>
   </footer>
 
   <div class="modal fade" id="generateModal" tabindex="-1" aria-labelledby="generateModalLabel" aria-hidden="true">
@@ -2824,8 +2844,8 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-      // Attach ripple effect to all md-btn, md-icon-btn, FAQ accordion triggers, and the logo mark on pointerdown (mouse + touch)
-      document.querySelectorAll('.md-btn, .md-icon-btn, .faq-item__trigger, .md-app-bar__mark').forEach(btn => {
+      // Attach ripples to buttons, FAQ triggers, the logo mark, and modal close controls.
+      document.querySelectorAll('.md-btn, .md-icon-btn, .faq-item__trigger, .md-app-bar__mark, .btn-close').forEach(btn => {
         btn.addEventListener('pointerdown', createRipple);
       });
 
@@ -2967,7 +2987,7 @@ const dataURi = "data:image/png;base64,<your_base64_here>";
 const response = await fetch('${window.location.origin}/api/read', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ image: dataUri })
+  body: JSON.stringify({ image: dataURi })
 });
 
 // Decode from File Upload

@@ -5,9 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="shortcut icon" href="/logo" type="image/x-icon">
-  <title>QR Codify — Live QR Code Scanner | Scan with your camera, right in the browser</title>
+  <title>QR Codify — Live QR Code Scanner & Generator | Scan with your camera or upload an QR image or generate one, right in the browser! No data is uploaded or stored! Everything happens securely!</title>
   <meta name="description"
-    content="Scan QR codes live with your camera. Decoding happens 100% on your device — nothing is uploaded or stored. Free and open source." />
+    content="Scan QR codes live with your camera or upload an image or generate one, right in the browser! No data is uploaded or stored! Everything happens securely!" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet" />
@@ -82,7 +82,10 @@
       padding-top: 72px;
     }
 
-    button {
+    button,
+    button *,
+    .md-btn,
+    .md-btn * {
       -webkit-user-select: none;
       user-select: none;
     }
@@ -913,7 +916,7 @@
 
         <div class="scan-idle" id="scanIdle">
           <div class="scan-idle__icon"><span style="user-select: none;" class="material-symbols-outlined" id="scanIdleIcon">photo_camera</span></div>
-          <p id="scanIdleText">Allow camera access, then hold a QR code inside the frame. It scans instantly — no photo needed.</p>
+          <p id="scanIdleText">Allow camera access, then hold a QR code inside the frame. It scans instantly — no photo needed!</p>
           <button id="startBtn" type="button" class="md-btn md-btn--filled">
             <span class="material-symbols-outlined">qr_code_scanner</span><span id="startBtnLabel">Start camera</span>
           </button>
@@ -989,6 +992,9 @@
         <span style="color:var(--md-on-surface-variant);opacity:.4;">·</span>
         <span style="color:var(--md-on-surface-variant);">Made by BlazeInferno64</span>
       </div>
+    </div>
+    <div class="container mt-2 text-center text-md-end">
+      <%- include('partials/last-updated') %>
     </div>
   </footer>
 

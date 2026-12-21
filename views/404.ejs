@@ -68,6 +68,14 @@
       padding-top: 80px;
     }
 
+    button,
+    button *,
+    .md-btn,
+    .md-btn * {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
     .material-symbols-outlined {
       font-family: 'Material Symbols Outlined';
       display: inline-flex;
@@ -646,6 +654,9 @@
         <span style="color:var(--md-on-surface-variant);opacity:.4;">·</span>
         <span style="color:var(--md-on-surface-variant);">Made by BlazeInferno64</span>
       </div>
+    </div>
+    <div class="container mt-2 text-center text-md-end">
+      <%- include('partials/last-updated') %>
     </div>
   </footer>
 
