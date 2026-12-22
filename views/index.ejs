@@ -3034,6 +3034,8 @@ const data = await response.json();
 if (data.success) {
   console.log('Decoded QR:', data.response);
   alert('QR Code contains: ' + data.response);
+  window.open(data.response, '_blank', 'noopener,noreferrer');
+  // Since the decoded content is a URL, we can open it in a new tab. If it's not a URL, you can handle it differently.
 } else {
   console.error('Error:', data.error);
   alert('Failed to decode: ' + data.error);
